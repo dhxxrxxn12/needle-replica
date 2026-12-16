@@ -770,8 +770,7 @@ private struct LockPreviewView: View {
                         }.buttonStyle(.plain).foregroundStyle(.white)
                     }
                     .padding(16)
-                    .background(.ultraThinMaterial)
-                    .cornerRadius(24)
+                    .liquidGlass(enabled: true, shape: RoundedRectangle(cornerRadius: 24, style: .continuous))
                     .frame(width: 420)
                 }
 
@@ -849,6 +848,7 @@ struct SettingsView: View {
                     }
                 }
                 Toggle("Expand on hover", isOn: $settings.expandOnHover)
+                Toggle("Liquid Glass surfaces (macOS 26+)", isOn: $settings.liquidGlass)
                 Toggle("Collapse to bare notch when paused", isOn: $settings.collapseWhenPaused)
             }
             Section("Pages") {

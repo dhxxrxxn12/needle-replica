@@ -90,6 +90,9 @@ final class SettingsStore: ObservableObject {
             NotificationCenter.default.post(name: .screenChoiceChanged, object: nil)
         }
     }
+    @Published var liquidGlass: Bool {
+        didSet { UserDefaults.standard.set(liquidGlass, forKey: Keys.liquidGlass) }
+    }
     @Published var screenKeeper: Bool {
         didSet { UserDefaults.standard.set(screenKeeper, forKey: Keys.screenKeeper) }
     }
@@ -113,6 +116,7 @@ final class SettingsStore: ObservableObject {
         static let paintingVariant = "paintingVariant"
         static let screenKeeper = "screenKeeper"
         static let hotkey = "hotkeyEnabled"
+        static let liquidGlass = "liquidGlass"
     }
 
     private init() {
@@ -132,6 +136,7 @@ final class SettingsStore: ObservableObject {
         keySoundProfile = d.string(forKey: Keys.keyProfile) ?? KeySoundProfile.office.rawValue
         screenChoice = d.string(forKey: Keys.screenChoice) ?? "automatic"
         paintingVariant = d.integer(forKey: Keys.paintingVariant)
+        liquidGlass = d.object(forKey: Keys.liquidGlass) as? Bool ?? true
         screenKeeper = d.object(forKey: Keys.screenKeeper) as? Bool ?? false
         hotkeyEnabled = d.object(forKey: Keys.hotkey) as? Bool ?? true
     }

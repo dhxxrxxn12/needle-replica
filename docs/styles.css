@@ -6,13 +6,26 @@ body { background: #0a1626; color: #fff; }
 /* ---------- Island ---------- */
 #island {
   position: fixed; top: 6px; left: 50%; transform: translateX(-50%);
-  width: 68px; height: 24px; background: #000; color: #fff;
+  width: 68px; height: 24px; color: #fff;
+  /* Liquid Glass (web approximation): frosted backdrop, specular rim */
+  background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.04) 45%, rgba(0,0,0,.38));
+  -webkit-backdrop-filter: blur(22px) saturate(1.7) brightness(1.12);
+  backdrop-filter: blur(22px) saturate(1.7) brightness(1.12);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), inset 0 -1px 0 rgba(255,255,255,.10), 0 8px 30px rgba(0,0,0,.45);
   border-radius: 16px / 50%; overflow: hidden; z-index: 20;
   box-shadow: 0 8px 30px rgba(0,0,0,.45);
   transition: width .45s cubic-bezier(.32,1.3,.5,1), height .45s cubic-bezier(.32,1.3,.5,1), border-radius .45s;
   cursor: pointer; user-select: none;
 }
-#island.expanded { width: 384px; height: 216px; border-radius: 20px; cursor: default; }
+#island.expanded { width: 384px; height: 216px; border-radius: 20px; cursor: default;
+  background: linear-gradient(150deg, rgba(255,255,255,.14), rgba(255,255,255,.03) 40%, rgba(0,0,0,.45));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.34), inset 0 -1px 0 rgba(255,255,255,.08), inset 1px 0 0 rgba(255,255,255,.10), 0 18px 50px rgba(0,0,0,.5);
+}
+#island.expanded::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.14) 48%, transparent 62%);
+  background-size: 250% 100%; background-position: 120% 0; animation: sheen 4.5s ease-in-out infinite; }
+@keyframes sheen { 0% { background-position: 120% 0; } 55%, 100% { background-position: -80% 0; } }
 #pill { display: flex; align-items: center; gap: 6px; height: 24px; padding: 0 8px; }
 #island.expanded #pill { display: none; }
 #pillArt { width: 18px; height: 18px; border-radius: 4px; flex: none; background: linear-gradient(135deg,#7b5cff,#00c2a8); display:none; }

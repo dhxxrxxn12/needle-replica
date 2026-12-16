@@ -2,6 +2,28 @@ import SwiftUI
 import AppKit
 import Combine
 
+/// Apple Liquid Glass (macOS 26+) with graceful pre-26 fallback used by the
+/// island surface and lock-preview card. The original ships GlassView /
+/// AppleGlass / LiquidKnob surfaces; this recreates that material language.
+struct LiquidGlassModifier: ViewModifier {
+    var enabled: Bool
+    var shape: RoundedRectangle
+
+    func body(content: Content) -> some View {
+        if enabled, #available(macOS 26, *) {
+            content.glassEffect(.regular, in: shape)
+        } else {
+            content.background(Color.black)
+        }
+    }
+}
+
+extension View {
+    func liquidGlass(enabled: Bool, shape: RoundedRectangle) -> some View {
+        modifier(LiquidGlassModifier(enabled: enabled, shape: shape))
+    }
+}
+
 enum IslandPage: CaseIterable {
     case player, lyrics, weather, calendar, timer, tasks, notes, diary, camera, device
     var icon: String {
@@ -327,7 +349,7 @@ struct IslandView: View {
                 collapsedBody
             }
         }
-        .background(Color.black)
+        .liquidGlass(enabled: settings.liquidGlass, shape: islandShape)
         .clipShape(islandShape)
         .contentShape(islandShape)
         .overlay {
