@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Needle Replica — Web Edition</title>
+<meta name="description" content="Unofficial clean-room web edition of the Needle macOS island app: dynamic island player, synced lyrics, weather, desktop scenes. All audio/visuals generated locally in your browser.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- Island -->
+<div id="island" class="collapsed" aria-label="Needle Replica island">
+  <div id="pill">
+    <div id="pillArt"></div>
+    <div id="pillTitle"></div>
+    <div id="pillWave"><span></span><span></span><span></span><span></span></div>
+  </div>
+  <div id="panel">
+    <div id="pages">
+      <section class="page" data-page="player">
+        <div class="art" id="playerArt"><span>♪</span></div>
+        <div class="pinfo">
+          <div class="ptitle" id="pTitle">—</div>
+          <div class="partist" id="pArtist">—</div>
+          <div class="palbum" id="pAlbum">Demo audio · Web Edition</div>
+          <div class="progress"><div id="pBar"></div></div>
+          <div class="times"><span id="pElapsed">0:00</span><span id="pDur">0:00</span></div>
+          <div class="controls">
+            <button id="btnShuffle" class="iconbtn" title="Shuffle">⇄</button>
+            <button id="btnPrev" class="iconbtn">⏮</button>
+            <button id="btnPlay" class="playbtn">▶</button>
+            <button id="btnNext" class="iconbtn">⏭</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" data-page="lyrics">
+        <div id="lyricsBg"></div>
+        <div id="lyricsBody">
+          <div id="lyrPrev" class="lyr-prev"></div>
+          <div id="lyrLine"></div>
+          <div id="lyrNext" class="lyr-next"></div>
+        </div>
+        <select id="lyrStyle" class="miniselect">
+          <option value="classic">Classic</option>
+          <option value="lens">Lens</option>
+          <option value="terminal">Terminal</option>
+          <option value="blurred">Blurred cover</option>
+          <option value="stars">Stars</option>
+          <option value="wave">Wave</option>
+          <option value="big">Big words</option>
+        </select>
+      </section>
+
+      <section class="page" data-page="weather">
+        <div class="whead">
+          <div id="wIcon" class="wicon">☁</div>
+          <div id="wTemp" class="wtemp">—°</div>
+          <div>
+            <div id="wPlace" class="wplace">Loading…</div>
+            <div class="wsub" id="wSub">MET Norway</div>
+          </div>
+          <div class="seg" id="wSeg"><button data-v="hours" class="on">Hours</button><button data-v="days">Days</button></div>
+        </div>
+        <div id="wBody"></div>
+      </section>
+
+      <section class="page" data-page="calendar">
+        <h4>Calendar</h4>
+        <p class="dim">Calendar access isn't available to websites — your browser sandboxes it. The macOS edition uses EventKit for today's events.</p>
+        <p class="dim" id="todayLine"></p>
+      </section>
+
+      <section class="page" data-page="timer">
+        <div class="timerwrap">
+          <svg viewBox="0 0 100 100" class="ring"><circle cx="50" cy="50" r="42" class="ringbg"/><circle cx="50" cy="50" r="42" id="tRing"/></svg>
+          <div class="tcenter"><div id="tRemain">5:00</div><div id="tState" class="dim2">ready</div></div>
+        </div>
+        <div class="row">
+          <button class="chip tpreset on" data-m="5">5m</button>
+          <button class="chip tpreset" data-m="10">10m</button>
+          <button class="chip tpreset" data-m="25">25m</button>
+          <button class="chip tpreset" data-m="1">1m</button>
+        </div>
+        <div class="row">
+          <button id="tStart" class="primary">Start</button>
+          <button id="tPause" class="ghost">Pause</button>
+          <button id="tCancel" class="ghost danger">Cancel</button>
+        </div>
+      </section>
+
+      <section class="page" data-page="tasks">
+        <div class="row">
+          <input id="taskText" type="text" placeholder="New task…">
+          <button id="taskAdd" class="primary">+</button>
+        </div>
+        <div id="taskList"></div>
+      </section>
+
+      <section class="page" data-page="notes">
+        <textarea id="noteText" placeholder="Notes for you…&#10;Stored in this browser only."></textarea>
+      </section>
+
+      <section class="page" data-page="diary">
+        <div class="row between"><strong id="diaryToday">Today: 0:00 listened</strong><span class="dim2" id="diaryCount"></span></div>
+        <div id="diaryList"></div>
+      </section>
+
+      <section class="page" data-page="camera">
+        <div class="camerawrap">
+          <video id="camVideo" autoplay playsinline muted></video>
+          <div id="camOff" class="camoff">Camera off</div>
+          <div class="camlabel">Mirror</div>
+        </div>
+        <div class="row"><button id="camToggle" class="primary">Turn camera on</button></div>
+      </section>
+
+      <section class="page" data-page="device">
+        <label class="dlabel">🔊 Volume</label>
+        <input id="vol" type="range" min="0" max="100" value="80">
+        <label class="dlabel">☀ Brightness <span class="dim2">(browser can't change it)</span></label>
+        <input id="bright" type="range" min="0" max="100" value="70">
+        <div class="eq">
+          <div class="eqbar"><div id="eqBass"></div><span>Bass</span></div>
+          <div class="eqbar"><div id="eqMid"></div><span>Mid</span></div>
+          <div class="eqbar"><div id="eqTreble"></div><span>Treble</span></div>
+          <div class="eqbar"><div id="eqKick"></div><span>Kick</span></div>
+          <div class="dim2 eqnote" id="eqNote">simulated levels</div>
+        </div>
+        <label class="dlabel">Output device</label>
+        <select id="outDev" class="miniselect wide"><option value="">Default output</option></select>
+      </section>
+    </div>
+    <nav id="tabbar"></nav>
+  </div>
+</div>
+
+<div id="sceneBar"></div>
+<div id="credit">Needle Replica — Web Edition · unofficial clean-room remake · <a href="../">macOS source</a></div>
+
+<script src="app.js"></script>
+</body>
+</html>
