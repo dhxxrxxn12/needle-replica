@@ -62,11 +62,11 @@ lyrics, MET weather, tasks/notes/timer/diary (localStorage), camera mirror
 (getUserMedia), EQ from a real analyser through the same spring follower,
 and desktop Canvas scenes (Turntable/Aurora/Snow/Rain/Ink/Voxel).
 
-A live demo is published with this repo via GitHub Pages (see the repo's
-About links), or run it locally:
+A live demo is published with this repo via GitHub Pages at
+<https://dhxxrxxn12.github.io/needle-replica/>, or run it locally:
 
 ```bash
-cd web && python3 -m http.server 8000   # then open http://localhost:8000
+cd docs && python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
 ## How it was made
@@ -86,7 +86,7 @@ original binary are **not** included in this repo.
 - `Sources/NeedleReplica/` — the macOS app (SwiftPM, no Xcode needed)
 - `vendor/mediaremote-adapter/` — BSD-3 MediaRemoteAdapter (framework +
   perl driver + test client), loaded by `/usr/bin/perl` at runtime
-- `web/` — browser edition (HTML/CSS/JS, zero dependencies)
+- `docs/` (the web edition's HTML/CSS/JS lives there so GitHub Pages can serve it from `/docs`)
 - `scripts/build-app.sh` — build + bundle + sign
 - `docs/` — REA analysis notes and screenshots
 
