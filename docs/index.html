@@ -6,6 +6,11 @@
 <title>Needle Replica — Web Edition</title>
 <meta name="description" content="Unofficial clean-room web edition of the Needle macOS island app: dynamic island player, synced lyrics, weather, desktop scenes. All audio/visuals generated locally in your browser.">
 <link rel="stylesheet" href="styles.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0a1626">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body>
 <canvas id="scene"></canvas>
@@ -138,7 +143,10 @@
 </div>
 
 <div id="sceneBar"></div>
-<div id="credit">Needle Replica — Web Edition · unofficial clean-room remake · <a href="https://github.com/dhxxrxxn12/needle-replica">macOS source</a></div>
+<div id="credit">
+  <span>Needle Replica — Web Edition · unofficial clean-room remake · <a href="https://github.com/dhxxrxxn12/needle-replica">macOS source</a></span>
+  <a id="dlBtn" href="https://github.com/dhxxrxxn12/needle-replica/releases/latest/download/NeedleReplica.zip">Download for macOS</a>
+</div>
 
 <script src="app.js"></script>
 </body>

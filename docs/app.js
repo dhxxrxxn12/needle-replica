@@ -743,3 +743,6 @@ const Scenes = {
 };
 
 addEventListener("DOMContentLoaded", () => UI.init());
+if ("serviceWorker" in navigator) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}

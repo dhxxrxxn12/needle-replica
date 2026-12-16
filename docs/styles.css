@@ -133,6 +133,8 @@ input[type="range"] { width: 100%; accent-color: #fff; margin: 4px 0 2px; }
 #sceneBar button.on { background: rgba(255,255,255,.16); color: #fff; }
 #credit { position: fixed; left: 14px; bottom: 12px; font-size: 11px; color: rgba(255,255,255,.55); z-index: 20; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 #credit a { color: rgba(255,255,255,.8); }
+#dlBtn { display: inline-block; margin-left: 10px; background: #fff; color: #000 !important; text-decoration: none; font-weight: 600; padding: 5px 12px; border-radius: 14px; }
+#dlBtn:hover { background: #dfe8ff; }
 @media (max-width: 520px) {
   #island.expanded { width: min(384px, 94vw); }
   #sceneBar { max-width: 94vw; overflow-x: auto; }
